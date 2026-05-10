@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zero Trust Branch Office Network</title>
+  <meta name="description" content="Implementing the Principle of Least Privilege in Packet Tracer">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="presentation-container">
+    
+    <!-- Slide 1: Title -->
+    <div class="slide active hero-slide">
+      <div class="content hero-layout">
+        <div class="hero-content">
+          <div class="badge pulse-badge">Network Architecture Guide</div>
+          <h1 class="hero-title">Zero Trust<br><span class="gradient-text">Branch Office</span></h1>
+          <p class="hero-subtitle">Implementing the Principle of Least Privilege in Packet Tracer</p>
+          
+          <div class="hero-features mt-4">
+            <span class="feature-pill"><span class="icon">🛑</span> VACLs</span>
+            <span class="feature-pill"><span class="icon">🛡️</span> Protected Ports</span>
+            <span class="feature-pill"><span class="icon">🔌</span> Port Security</span>
+            <span class="feature-pill"><span class="icon">🔑</span> 802.1X</span>
+          </div>
+
+          <div class="start-hint hero-start mt-5">
+            <span>Press Space or Right Arrow to begin</span>
+            <svg class="bounce-arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="glass-panel futuristic-panel image-panel">
+            <div class="hero-diagram">
+              <svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                  <linearGradient id="lineGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#818cf8" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Links -->
+                <!-- Router to Core -->
+                <path d="M 200 74 L 200 140" stroke="#38bdf8" stroke-width="3" fill="none" class="anim-line"/>
+                
+                <!-- Core to Access -->
+                <path d="M 200 180 L 120 250" stroke="#818cf8" stroke-width="3" fill="none" class="anim-line"/>
+                
+                <!-- Core to Server -->
+                <path d="M 200 180 L 280 250" stroke="#c084fc" stroke-width="3" fill="none" class="anim-line"/>
+
+                <!-- Access to Endpoints -->
+                <path d="M 120 290 L 60 350" stroke="#94a3b8" stroke-width="2" fill="none" />
+                <path d="M 120 290 L 120 350" stroke="#94a3b8" stroke-width="2" fill="none" />
+                <path d="M 120 290 L 180 350" stroke="#94a3b8" stroke-width="2" fill="none" />
+
+                <!-- Router (Branch Gateway) -->
+                <circle cx="200" cy="50" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3" filter="url(#glow)"/>
+                <text x="200" y="55" fill="#38bdf8" font-family="monospace" font-size="16" text-anchor="middle" font-weight="bold">R1</text>
+                <text x="200" y="95" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Branch Gateway</text>
+
+                <!-- Core Switch (3650) -->
+                <rect x="160" y="140" width="80" height="40" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="3" filter="url(#glow)"/>
+                <text x="200" y="165" fill="#818cf8" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">L3-CORE</text>
+                <text x="200" y="205" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Multilayer</text>
+
+                <!-- Access Switch (2960) -->
+                <rect x="80" y="250" width="80" height="40" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="3" filter="url(#glow)"/>
+                <text x="120" y="275" fill="#c084fc" font-family="monospace" font-size="14" text-anchor="middle" font-weight="bold">L2-EDGE</text>
+                <text x="120" y="315" fill="#f8fafc" font-family="sans-serif" font-size="12" text-anchor="middle">Access</text>
+
+                <!-- RADIUS Server -->
+                <rect x="265" y="250" width="30" height="50" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="3" filter="url(#glow)"/>
+                <text x="280" y="325" fill="#10b981" font-family="sans-serif" font-size="12" text-anchor="middle" font-weight="bold">RADIUS</text>
+
+                <!-- End Devices -->
+                <!-- Corp PC -->
+                <rect x="50" y="350" width="20" height="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <text x="60" y="380" fill="#38bdf8" font-family="sans-serif" font-size="10" text-anchor="middle">Corp PC</text>
+
+                <!-- IoT -->
+                <circle cx="120" cy="358" r="8" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+                <text x="120" y="380" fill="#ef4444" font-family="sans-serif" font-size="10" text-anchor="middle">IoT</text>
+
+                <!-- Guest Laptop -->
+                <polygon points="170,364 190,364 180,350" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+                <text x="180" y="380" fill="#f59e0b" font-family="sans-serif" font-size="10" text-anchor="middle">Guest</text>
+
+              </svg>
+            </div>
+            <div class="floating-badge fb-1">Secured</div>
+            <div class="floating-badge fb-2">Verified</div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Topology -->
+    <div class="slide">
+      <div class="content">
+        <div class="slide-header">
+          <span class="slide-number">01</span>
+          <h2>Network Topology Setup</h2>
+        </div>
+        <p class="description">Before applying security policies, we build the base topology.</p>
+        <div class="grid-2 mt-4">
+          <div class="glass-panel hover-lift">
+            <h3>Required Devices</h3>
+            <ul class="styled-list mt-3">
+              <li><strong>1x Router (4331):</strong> Branch Gateway</li>
+              <li><strong>1x Multilayer Switch (3650):</strong> Core/Distribution Switch (Required for VACLs)</li>
+              <li><strong>1x Access Switch (2960):</strong> Edge switch for endpoints</li>
+              <li><strong>1x Server:</strong> AAA/RADIUS Server for 802.1X</li>
+              <li><strong>End Devices:</strong> PCs, Laptops (Guest), IoT Devices</li>
+            </ul>
+          </div>
+          <div class="glass-panel hover-lift">
+            <h3>VLAN Schema</h3>
+            <ul class="vlan-list mt-3">
+              <li><span class="vlan-badge vlan-corp">VLAN 10</span> Corporate Users</li>
+              <li><span class="vlan-badge vlan-guest">VLAN 20</span> Guest Wi-Fi / Untrusted</li>
+              <li><span class="vlan-badge vlan-iot">VLAN 30</span> IoT Devices</li>
+              <li><span class="vlan-badge vlan-mgmt">VLAN 99</span> Management</li>
+              <li><span class="vlan-badge vlan-server">VLAN 100</span> Server Subnet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: VACLs -->
+    <div class="slide">
+      <div class="content">
+        <div class="slide-header">
+          <span class="slide-number">02</span>
+          <h2>VLAN Access Control Lists (VACLs)</h2>
+        </div>
+        <p class="description">Filter traffic within the same VLAN to prevent lateral movement of compromised devices (e.g. IoT on VLAN 30).</p>
+        
+        <div class="glass-panel code-panel mt-4">
+          <div class="code-header">
+            <div class="mac-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="code-title">Step 2.1 & 2.2: Define ACL and Access Map</span>
+          </div>
+          <pre><code>Switch(config)# access-list 130 permit ip 192.168.30.0 0.0.0.255 192.168.30.0 0.0.0.255
+Switch(config)# access-list 131 permit ip any any
+
+Switch(config)# vlan access-map IOT_ISOLATION 10
+Switch(config-access-map)# match ip address 130
+Switch(config-access-map)# action drop
+Switch(config-access-map)# exit
+
+Switch(config)# vlan access-map IOT_ISOLATION 20
+Switch(config-access-map)# match ip address 131
+Switch(config-access-map)# action forward</code></pre>
+        </div>
+        
+        <div class="glass-panel code-panel mt-4 highlight-panel">
+          <div class="code-header">
+            <div class="mac-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="code-title">Step 2.3: Apply the VACL to the VLAN</span>
+          </div>
+          <pre><code>Switch(config)# vlan filter IOT_ISOLATION vlan-list 30</code></pre>
+          <div class="result-box mt-3">
+            <span class="icon">🛑</span>
+            <p><strong>Result:</strong> IoT devices can no longer communicate with each other across the switch, stopping worm-like lateral movement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: Protected Ports -->
+    <div class="slide">
+      <div class="content">
+        <div class="slide-header">
+          <span class="slide-number">03</span>
+          <h2>Protected Ports (PVLAN Edge)</h2>
+        </div>
+        <p class="description">Ensure ports cannot forward traffic to each other within the exact same VLAN. Ideal for Guest Wi-Fi (VLAN 20).</p>
+        
+        <div class="glass-panel code-panel mt-4">
+          <div class="code-header">
+            <div class="mac-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="code-title">Step 3.1: Configure Protected Ports on Access Switch</span>
+          </div>
+          <pre><code>AccessSwitch(config)# interface range FastEthernet 0/10 - 15
+AccessSwitch(config-if-range)# switchport mode access
+AccessSwitch(config-if-range)# switchport access vlan 20
+AccessSwitch(config-if-range)# switchport protected
+AccessSwitch(config-if-range)# exit</code></pre>
+          <div class="result-box mt-4">
+            <span class="icon">🛡️</span>
+            <p><strong>Result:</strong> A guest plugged into Fa0/10 cannot ping or scan a guest plugged into Fa0/11. They only communicate with "unprotected" uplink ports.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5: Port Security -->
+    <div class="slide">
+      <div class="content">
+        <div class="slide-header">
+          <span class="slide-number">04</span>
+          <h2>Sticky Port Security</h2>
+        </div>
+        <p class="description">Tie a physical wall jack to a specific device's MAC address dynamically. Protects Corporate VLAN 10.</p>
+        
+        <div class="glass-panel code-panel mt-4">
+          <div class="code-header">
+            <div class="mac-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+            <span class="code-title">Step 4.1 & 4.2: Enable Port Security and Violation Rules</span>
+          </div>
+          <pre><code>AccessSwitch(config)# interface range FastEthernet 0/1 - 5
+AccessSwitch(config-if-range)# switchport mode access
+AccessSwitch(config-if-range)# switchport port-security
+AccessSwitch(config-if-range)# switchport port-security maximum 1
+AccessSwitch(config-if-range)# switchport port-security mac-address sticky
+AccessSwitch(config-if-range)# switchport port-security violation shutdown
+AccessSwitch(config-if-range)# exit</code></pre>
+          <div class="result-box mt-4">
+            <span class="icon">🔌</span>
+            <p><strong>Verification:</strong> <code>AccessSwitch# show port-security interface fa0/1</code></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6: 802.1X -->
+    <div class="slide">
+      <div class="content">
+        <div class="slide-header">
+          <span class="slide-number">05</span>
+          <h2>802.1X Authentication</h2>
+        </div>
+        <p class="description">Identity-based access. Port remains blocked until valid credentials are provided to RADIUS.</p>
+        
+        <div class="grid-2 mt-4">
+          <div class="glass-panel code-panel">
+            <div class="code-header">
+              <span class="code-title">Step 5.2: Configure AAA</span>
+            </div>
+            <pre><code>AccessSwitch(config)# aaa new-model
+AccessSwitch(config)# radius-server host 192.168.100.10 key ZeroTrustKey
+AccessSwitch(config)# aaa authentication dot1x default group radius</code></pre>
+          </div>
+          
+          <div class="glass-panel code-panel">
+            <div class="code-header">
+              <span class="code-title">Step 5.3: Enable 802.1X</span>
+            </div>
+            <pre><code>AccessSwitch(config)# dot1x system-auth-control
+AccessSwitch(config)# interface fa0/6
+AccessSwitch(config-if)# switchport mode access
+AccessSwitch(config-if)# dot1x port-control auto</code></pre>
+          </div>
+        </div>
+        <div class="glass-panel info-panel mt-4">
+          <h3>Packet Tracer Setup Highlights</h3>
+          <p><strong>Server:</strong> IP 192.168.100.10, RADIUS Service ON, Client: 192.168.99.2, Secret: ZeroTrustKey, User: corpuser1 / SecurePassword123</p>
+          <p><strong>Client PC:</strong> Use PC Wireless / 802.1X Supplicant to authenticate and transition port to green.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7: Summary -->
+    <div class="slide">
+      <div class="content center-content">
+        <div class="glass-panel summary-panel">
+          <div class="badge mb-3">Conclusion</div>
+          <h2 class="gradient-text mb-4 text-center">Summary of Zero Trust Posture</h2>
+          <div class="pillars-grid mt-5">
+            <div class="pillar hover-lift">
+              <div class="pillar-icon">🔑</div>
+              <h4>802.1X</h4>
+              <p>Unknown devices cannot establish a link without valid credentials.</p>
+            </div>
+            <div class="pillar hover-lift">
+              <div class="pillar-icon">📍</div>
+              <h4>Port Security</h4>
+              <p>Known corporate wall jacks cannot be hijacked by foreign hardware.</p>
+            </div>
+            <div class="pillar hover-lift">
+              <div class="pillar-icon">🛡️</div>
+              <h4>Protected Ports</h4>
+              <p>Guests cannot hack other guests on the same Wi-Fi/switch.</p>
+            </div>
+            <div class="pillar hover-lift">
+              <div class="pillar-icon">🛑</div>
+              <h4>VACLs</h4>
+              <p>Compromised IoT devices are physically incapable of spreading malware laterally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-elements">
+        <div class="blob blob-3"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <div class="nav-buttons">
+      <button id="prev-btn" class="control-btn" disabled aria-label="Previous Slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button id="next-btn" class="control-btn" aria-label="Next Slide">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
